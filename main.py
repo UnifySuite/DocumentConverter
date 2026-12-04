@@ -3,6 +3,7 @@ import traceback
 from PyQt6.QtWidgets import QApplication, QMessageBox
 
 from apps.document_converter.ui.index import DocumentLauncherWindow
+from core.updater import schedule_update_check
 
 
 def global_exception_handler(exc_type, exc_value, exc_traceback):
@@ -24,6 +25,7 @@ def main():
     app = QApplication(sys.argv)
     window = DocumentLauncherWindow()
     window.show()
+    schedule_update_check(window)
     sys.exit(app.exec())
 
 
