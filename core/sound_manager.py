@@ -1,8 +1,8 @@
 """
 core/sound_manager.py
 ─────────────────────
-Gestor de efectos de sonido sutiles y no invasivos para la interfaz de Media Hub.
-Permite activar/silenciar sonidos y persistir la preferencia en ~/.mediahub/sound_config.json.
+Gestor de efectos de sonido sutiles y no invasivos para la interfaz de UnifySuite.
+Permite activar/silenciar sonidos y persistir la preferencia en ~/.unifysuite/sound_config.json.
 Usa winsound / QSoundEffect con fallback silencioso para máxima estabilidad.
 """
 
@@ -13,7 +13,7 @@ import threading
 
 SOUND_CONFIG_FILE = os.path.join(
     os.environ.get("USERPROFILE") or os.path.expanduser("~"),
-    ".mediahub",
+    ".unifysuite",
     "sound_config.json"
 )
 

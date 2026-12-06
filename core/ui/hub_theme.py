@@ -1,5 +1,5 @@
 # ────────────────────────────────────────────────────────────────
-#  hub_theme.py  –  Light & Dark theme definitions for Media Hub
+#  hub_theme.py  –  Light & Dark theme definitions for UnifySuite
 # ────────────────────────────────────────────────────────────────
 
 # ── LIGHT MODE ──────────────────────────────────────────────────

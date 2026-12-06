@@ -1,9 +1,9 @@
-﻿; Script de Inno Setup para Document Converter (Media Hub)
+﻿; Script de Inno Setup para Document Converter (UnifySuite)
 #define MyAppName "Document Converter"
 #define MyAppVersion "1.0.0"
-#define MyAppPublisher "Media Hub (Alan Dave)"
-#define MyAppURL "https://github.com/Media-Hub-Site/DocumentConverter"
-#define MyAppExeName "MediaHub-DocumentConverter.exe"
+#define MyAppPublisher "UnifySuite (Alan Dave)"
+#define MyAppURL "https://github.com/UnifySuite/DocumentConverter"
+#define MyAppExeName "UnifySuite-DocumentConverter.exe"
 
 [Setup]
 AppId={{A1B2C3D4-4A10-4E05-9F11-000000000005}
@@ -23,8 +23,8 @@ PrivilegesRequired=admin
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=Output
-OutputBaseFilename=MediaHub-DocumentConverter-Setup
-SetupIconFile=assets\hub\Media-Hub.ico
+OutputBaseFilename=UnifySuite-DocumentConverter-Setup
+SetupIconFile=assets\hub\UnifySuite.ico
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern
@@ -38,7 +38,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "dist\MediaHub-DocumentConverter\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\UnifySuite-DocumentConverter\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"

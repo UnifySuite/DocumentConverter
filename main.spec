@@ -54,13 +54,13 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='MediaHub-DocumentConverter',
+    name='UnifySuite-DocumentConverter',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
     upx=False,
     console=False,
-    icon='assets/hub/Media-Hub.ico',
+    icon='assets/hub/UnifySuite.ico',
 )
 
 coll = COLLECT(
@@ -70,6 +70,6 @@ coll = COLLECT(
     strip=False,
     upx=False,
     upx_exclude=[],
-    name='MediaHub-DocumentConverter',
+    name='UnifySuite-DocumentConverter',
 )
 

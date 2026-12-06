@@ -1,4 +1,4 @@
-name: Build and Release MediaHub-DocumentConverter
+name: Build and Release UnifySuite-DocumentConverter
 
 on:
   push:
@@ -51,19 +51,19 @@ jobs:
       - name: Sign Executable Binary (Code Signing)
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\MediaHub-DocumentConverter\MediaHub-DocumentConverter.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\MediaHub-DocumentConverter\MediaHub-DocumentConverter.exe"
+          if (Test-Path "dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe"
           } else {
-            Write-Error "No se encontró el ejecutable a firmar: dist\MediaHub-DocumentConverter\MediaHub-DocumentConverter.exe"
+            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe"
             exit 1
           }
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\MediaHub-DocumentConverter\*" -DestinationPath "MediaHub-DocumentConverter.zip" -Force
+          Compress-Archive -Path "dist\UnifySuite-DocumentConverter\*" -DestinationPath "UnifySuite-DocumentConverter.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -82,13 +82,13 @@ jobs:
       - name: Sign Inno Setup Installer
         shell: pwsh
         env:
-          MEDIAHUB_CERT_BASE64: ${{ secrets.MEDIAHUB_CERT_BASE64 }}
-          MEDIAHUB_CERT_PASSWORD: ${{ secrets.MEDIAHUB_CERT_PASSWORD }}
+          UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
+          UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\MediaHub-DocumentConverter-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\MediaHub-DocumentConverter-Setup.exe"
+          if (Test-Path "Output\UnifySuite-DocumentConverter-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-DocumentConverter-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\MediaHub-DocumentConverter-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-DocumentConverter-Setup.exe"
             exit 1
           }
 
@@ -96,10 +96,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: MediaHub-DocumentConverter ${{ steps.tag_name.outputs.TAG }}
+          name: UnifySuite-DocumentConverter ${{ steps.tag_name.outputs.TAG }}
           files: |
-            MediaHub-DocumentConverter.zip
-            Output/MediaHub-DocumentConverter-Setup.exe
+            UnifySuite-DocumentConverter.zip
+            Output/UnifySuite-DocumentConverter-Setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 

@@ -85,7 +85,7 @@ class DocumentLauncherWindow(QWidget):
         apply_window_theme(self)
         self._colors = get_app_colors()
 
-        icon_path = self._get_asset_path(os.path.join("hub", "Media-Hub.ico"))
+        icon_path = self._get_asset_path(os.path.join("hub", "UnifySuite.ico"))
         if os.path.exists(icon_path):
             self.setWindowIcon(QIcon(icon_path))
 

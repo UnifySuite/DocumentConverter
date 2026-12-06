@@ -156,7 +156,7 @@ class AppCard(QFrame):
 class HubWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("Media Hub")
+        self.setWindowTitle("UnifySuite")
         self.resize(900, 800)
         self._tm = ThemeManager.instance()
         self.init_ui()
@@ -195,7 +195,7 @@ class HubWindow(QMainWindow):
         order = [c.card_id for c in self._all_cards]
         appdata = os.environ.get('ProgramData', '')
         if appdata:
-            path = os.path.join(appdata, "MediaHub", "settings.json")
+            path = os.path.join(appdata, "UnifySuite", "settings.json")
             os.makedirs(os.path.dirname(path), exist_ok=True)
             with open(path, 'w') as f:
                 json.dump({"hub_order": order}, f)
@@ -210,7 +210,7 @@ class HubWindow(QMainWindow):
         main_layout.setSpacing(20)
 
         header_layout = QHBoxLayout()
-        self.title_label = QLabel("MEDIA HUB")
+        self.title_label = QLabel("UNIFYSUITE")
         self.title_label.setObjectName("hubTitle")
         header_layout.addWidget(self.title_label)
         header_layout.addStretch()
@@ -255,7 +255,7 @@ class HubWindow(QMainWindow):
         order = ["media", "docs", "quality", "bg", "link", "subtitle", "watermark"]
         try:
             appdata = os.environ.get('ProgramData', '')
-            path = os.path.join(appdata, "MediaHub", "settings.json")
+            path = os.path.join(appdata, "UnifySuite", "settings.json")
             with open(path, 'r') as f:
                 saved = json.load(f).get("hub_order", [])
                 if len(saved) == len(order) and all(k in self._card_dict for k in saved):

@@ -268,7 +268,7 @@ class DocumentFormats:
             import tempfile
             import shutil
 
-            temp_dir = tempfile.mkdtemp(prefix="mediahub_pdf2ppt_")
+            temp_dir = tempfile.mkdtemp(prefix="unifysuite_pdf2ppt_")
             prs = Presentation()
             blank_layout = prs.slide_layouts[6]
 

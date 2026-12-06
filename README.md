@@ -1,6 +1,6 @@
-﻿# 📄 MediaHub — Document Converter
+﻿# 📄 UnifySuite — Document Converter
 
-Conversor de documentos standalone. Parte del ecosistema **Media Hub**.
+Conversor de documentos standalone. Parte del ecosistema **UnifySuite**.
 
 ## Conversiones soportadas
 - PDF → Word (DOCX)
@@ -23,4 +23,4 @@ pip install -r requirements.txt
 python main.py
 \\\
 
-> Parte del ecosistema [Media Hub](https://github.com/Media-Hub-Site)
+> Parte del ecosistema [UnifySuite](https://github.com/UnifySuite)

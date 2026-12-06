@@ -1,7 +1,7 @@
 """
 apps/document_converter/i18n.py
 ───────────────────────────────
-Gestor de internacionalización ligero para MediaHub-DocumentConverter.
+Gestor de internacionalización ligero para UnifySuite-DocumentConverter.
 """
 
 import os
@@ -13,7 +13,7 @@ _CURRENT_LANG = None
 
 STRINGS = {
     "es": {
-        "app_title": "Convertidor de Documentos y PDF Studio — Media Hub",
+        "app_title": "Convertidor de Documentos y PDF Studio — UnifySuite",
         "tab_convert": "Conversor Universal",
         "tab_merge": "Unir PDFs (Merge)",
         "tab_split": "Dividir / Extraer (Split)",
@@ -29,7 +29,7 @@ STRINGS = {
         "status_error": "Error al convertir documento",
     },
     "en": {
-        "app_title": "Document Converter & PDF Studio — Media Hub",
+        "app_title": "Document Converter & PDF Studio — UnifySuite",
         "tab_convert": "Universal Converter",
         "tab_merge": "Merge PDFs",
         "tab_split": "Split / Extract",
@@ -61,7 +61,7 @@ def get_current_language() -> str:
                 return _CURRENT_LANG
 
     # 2. Environment variables
-    for env_var in ("MEDIAHUB_APP_LANG", "MEDIAHUB_LANG", "LANG"):
+    for env_var in ("UNIFYSUITE_APP_LANG", "UNIFYSUITE_LANG", "LANG"):
         val = os.environ.get(env_var, "").lower()
         if val.startswith("es"):
             _CURRENT_LANG = "es"
