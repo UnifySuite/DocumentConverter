@@ -37,8 +37,8 @@ APP_NAME = 'Convertidor de Documentos'
 APP_ID = 'docs'
 GITHUB_REPO = 'UnifySuite/DocumentConverter'
 DEFAULT_VERSION = '1.2.5'
-FALLBACK_SETUP_ASSET = 'UnifySuite-DocumentConverter-Setup.exe'
-FALLBACK_ZIP_ASSET = 'UnifySuite-DocumentConverter.zip'
+FALLBACK_SETUP_ASSET = 'DocumentConverter-Setup.exe'
+FALLBACK_ZIP_ASSET = 'DocumentConverter.zip'
 EXCLUDED_ASSETS = ()
 
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"

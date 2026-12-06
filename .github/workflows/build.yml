@@ -1,4 +1,4 @@
-name: Build and Release UnifySuite-DocumentConverter
+name: Build and Release DocumentConverter
 
 on:
   push:
@@ -54,16 +54,16 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe"
+          if (Test-Path "dist\DocumentConverter\DocumentConverter.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "dist\DocumentConverter\DocumentConverter.exe"
           } else {
-            Write-Error "No se encontró el ejecutable a firmar: dist\UnifySuite-DocumentConverter\UnifySuite-DocumentConverter.exe"
+            Write-Error "No se encontró el ejecutable a firmar: dist\DocumentConverter\DocumentConverter.exe"
             exit 1
           }
 
       - name: Compress Build to ZIP
         run: |
-          Compress-Archive -Path "dist\UnifySuite-DocumentConverter\*" -DestinationPath "UnifySuite-DocumentConverter.zip" -Force
+          Compress-Archive -Path "dist\DocumentConverter\*" -DestinationPath "DocumentConverter.zip" -Force
 
       - name: Update Inno Setup AppVersion
         shell: pwsh
@@ -85,10 +85,10 @@ jobs:
           UNIFYSUITE_CERT_BASE64: ${{ secrets.UNIFYSUITE_CERT_BASE64 || secrets.MEDIAHUB_CERT_BASE64 }}
           UNIFYSUITE_CERT_PASSWORD: ${{ secrets.UNIFYSUITE_CERT_PASSWORD || secrets.MEDIAHUB_CERT_PASSWORD }}
         run: |
-          if (Test-Path "Output\UnifySuite-DocumentConverter-Setup.exe") {
-            .\scripts\sign_binary.ps1 -FilePath "Output\UnifySuite-DocumentConverter-Setup.exe"
+          if (Test-Path "Output\DocumentConverter-Setup.exe") {
+            .\scripts\sign_binary.ps1 -FilePath "Output\DocumentConverter-Setup.exe"
           } else {
-            Write-Error "No se encontró el instalador a firmar: Output\UnifySuite-DocumentConverter-Setup.exe"
+            Write-Error "No se encontró el instalador a firmar: Output\DocumentConverter-Setup.exe"
             exit 1
           }
 
@@ -96,10 +96,10 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag_name.outputs.TAG }}
-          name: UnifySuite-DocumentConverter ${{ steps.tag_name.outputs.TAG }}
+          name: DocumentConverter ${{ steps.tag_name.outputs.TAG }}
           files: |
-            UnifySuite-DocumentConverter.zip
-            Output/UnifySuite-DocumentConverter-Setup.exe
+            DocumentConverter.zip
+            Output/DocumentConverter-Setup.exe
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
